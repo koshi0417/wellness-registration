@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VitalConnect - 会員登録</title>
+  <meta name="description" content="VitalConnect 会員登録フォーム - ウェルネス施設のご入会手続き">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="logo-icon">💚</div>
+        <span class="logo-text">VitalConnect</span>
+      </div>
+      <div class="header-right">
+        <span class="header-badge">会員登録</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-title">会員登録フォーム</h1>
+      <p class="hero-subtitle">以下の項目にご記入のうえ、送信ボタンを押してください。<br>すべて施設スタッフが確認いたしますので、ご安心ください。</p>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <main class="form-container">
+    <form id="registration-form" novalidate>
+
+      <!-- Section 1: Basic Info -->
+      <section class="form-section">
+        <div class="section-header">
+          <div class="section-number">1</div>
+          <div>
+            <h2 class="section-title">基本情報</h2>
+            <p class="section-desc">ご本人様の情報をご入力ください</p>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label required" for="last-name">姓</label>
+            <input type="text" class="form-input" id="last-name" placeholder="田中" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label required" for="first-name">名</label>
+            <input type="text" class="form-input" id="first-name" placeholder="正男" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label required" for="last-name-kana">セイ（フリガナ）</label>
+            <input type="text" class="form-input" id="last-name-kana" placeholder="タナカ" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label required" for="first-name-kana">メイ（フリガナ）</label>
+            <input type="text" class="form-input" id="first-name-kana" placeholder="マサオ" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label required" for="dob">生年月日</label>
+            <input type="date" class="form-input" id="dob" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label required" for="gender">性別</label>
+            <select class="form-select" id="gender" required>
+              <option value="">選択してください</option>
+              <option value="male">男性</option>
+              <option value="female">女性</option>
+              <option value="other">その他</option>
+              <option value="no-answer">回答しない</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required" for="postal-code">郵便番号</label>
+          <input type="text" class="form-input short" id="postal-code" placeholder="123-4567" maxlength="8" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required" for="address">住所</label>
+          <input type="text" class="form-input" id="address" placeholder="千葉県千葉市中央区○○町1-2-3" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="address2">建物名・部屋番号</label>
+          <input type="text" class="form-input" id="address2" placeholder="○○マンション 101号室">
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label required" for="phone">電話番号</label>
+            <input type="tel" class="form-input" id="phone" placeholder="090-1234-5678" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">メールアドレス</label>
+            <input type="email" class="form-input" id="email" placeholder="example@mail.com">
+          </div>
+        </div>
+
+        <!-- Photo Upload -->
+        <div class="form-group">
+          <label class="form-label">顔写真</label>
+          <div class="photo-upload" id="photo-upload">
+            <div class="photo-preview" id="photo-preview">
+              <span class="photo-placeholder">📷</span>
+              <span class="photo-text">クリックまたはドラッグして写真をアップロード</span>
+            </div>
+            <input type="file" id="photo-input" accept="image/*" hidden>
+          </div>
+          <p class="form-hint">会員証に使用します（JPG/PNG、5MB以下）</p>
+        </div>
+      </section>
+
+      <!-- Section 2: Medical Info -->
+      <section class="form-section">
+        <div class="section-header">
+          <div class="section-number">2</div>
+          <div>
+            <h2 class="section-title">医療情報</h2>
+            <p class="section-desc">安全な運動指導のために必要な情報です</p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="medical-history">既往歴・現在の病気</label>
+          <textarea class="form-textarea" id="medical-history" placeholder="例: 高血圧症（2015年〜治療中）、2型糖尿病（食事療法中）、変形性膝関節症"></textarea>
+          <p class="form-hint">複数ある場合は改行して記入してください</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="medication">現在服用中のお薬</label>
+          <textarea class="form-textarea" id="medication" placeholder="例: アムロジピン5mg（朝1錠）、メトホルミン500mg（朝夕各1錠）"></textarea>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="primary-doctor">主治医の氏名</label>
+            <input type="text" class="form-input" id="primary-doctor" placeholder="佐藤 健一 先生">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hospital">かかりつけ病院</label>
+            <input type="text" class="form-input" id="hospital" placeholder="千葉大学医学部附属病院">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="allergy">アレルギー・その他留意事項</label>
+          <textarea class="form-textarea small" id="allergy" placeholder="例: 塩素アレルギーあり、左膝にペースメーカー装着"></textarea>
+        </div>
+      </section>
+
+      <!-- Section 3: Emergency Contact -->
+      <section class="form-section">
+        <div class="section-header">
+          <div class="section-number">3</div>
+          <div>
+            <h2 class="section-title">緊急連絡先</h2>
+            <p class="section-desc">万が一の際にご連絡するご家族などの情報です</p>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label required" for="ec-name">氏名</label>
+            <input type="text" class="form-input" id="ec-name" placeholder="田中 花子" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label required" for="ec-relation">ご関係</label>
+            <select class="form-select" id="ec-relation" required>
+              <option value="">選択してください</option>
+              <option value="spouse">配偶者</option>
+              <option value="child">お子様</option>
+              <option value="sibling">ご兄弟</option>
+              <option value="parent">親</option>
+              <option value="other">その他</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label required" for="ec-phone">電話番号</label>
+            <input type="tel" class="form-input" id="ec-phone" placeholder="090-8765-4321" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ec-phone2">電話番号（予備）</label>
+            <input type="tel" class="form-input" id="ec-phone2" placeholder="043-123-4567">
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Plan Selection -->
+      <section class="form-section">
+        <div class="section-header">
+          <div class="section-number">4</div>
+          <div>
+            <h2 class="section-title">ご希望プラン</h2>
+            <p class="section-desc">入会金と月額・年間プランをお選びください</p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required">入会金</label>
+          <div class="plan-cards">
+            <label class="plan-card">
+              <input type="radio" name="entry-fee" value="standard" checked>
+              <div class="plan-inner">
+                <div class="plan-badge">スタンダード</div>
+                <div class="plan-price">¥2,000,000</div>
+                <div class="plan-desc">通常入会金</div>
+              </div>
+            </label>
+            <label class="plan-card">
+              <input type="radio" name="entry-fee" value="pair">
+              <div class="plan-inner">
+                <div class="plan-badge pair">ペア割</div>
+                <div class="plan-price">¥1,800,000</div>
+                <div class="plan-desc">ご夫婦・ご家族同時入会<br><small>（お一人様あたり）</small></div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required">月額・年間プラン</label>
+          <div class="plan-cards">
+            <label class="plan-card">
+              <input type="radio" name="plan" value="monthly" checked>
+              <div class="plan-inner">
+                <div class="plan-badge">月額プラン</div>
+                <div class="plan-price">¥120,000<small>/月</small></div>
+                <div class="plan-desc">毎月のお支払い</div>
+              </div>
+            </label>
+            <label class="plan-card">
+              <input type="radio" name="plan" value="annual">
+              <div class="plan-inner">
+                <div class="plan-badge annual">年間プラン</div>
+                <div class="plan-price">¥1,200,000<small>/年</small></div>
+                <div class="plan-desc">年一括お支払い<br><small class="plan-save">2ヶ月分お得！</small></div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="plan-summary" id="plan-summary">
+          <div class="summary-title">お支払いまとめ</div>
+          <div class="summary-row">
+            <span>入会金</span>
+            <span class="summary-value" id="summary-entry">¥2,000,000</span>
+          </div>
+          <div class="summary-row">
+            <span>プラン</span>
+            <span class="summary-value" id="summary-plan">月額 ¥120,000</span>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row total">
+            <span>初回お支払い合計</span>
+            <span class="summary-value" id="summary-total">¥2,120,000</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Goals & Experience -->
+      <section class="form-section">
+        <div class="section-header">
+          <div class="section-number">5</div>
+          <div>
+            <h2 class="section-title">利用目的・ウェルネス目標</h2>
+            <p class="section-desc">あなたに最適なプログラムをご提案するための情報です</p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ご利用の目的（複数選択可）</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-item"><input type="checkbox" name="purpose" value="health"> 健康維持・体力向上</label>
+            <label class="checkbox-item"><input type="checkbox" name="purpose" value="rehab"> リハビリ・機能回復</label>
+            <label class="checkbox-item"><input type="checkbox" name="purpose" value="social"> 交流・社会参加</label>
+            <label class="checkbox-item"><input type="checkbox" name="purpose" value="weight"> 体重管理</label>
+            <label class="checkbox-item"><input type="checkbox" name="purpose" value="pain"> 痛みの軽減</label>
+            <label class="checkbox-item"><input type="checkbox" name="purpose" value="mental"> メンタルヘルス</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="exercise-exp">運動経験</label>
+          <select class="form-select" id="exercise-exp">
+            <option value="">選択してください</option>
+            <option value="none">ほとんどなし</option>
+            <option value="light">散歩・軽い体操程度</option>
+            <option value="moderate">定期的に運動している</option>
+            <option value="active">スポーツ経験あり</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="goals">ウェルネス目標・ご希望</label>
+          <textarea class="form-textarea" id="goals" placeholder="例: 3ヶ月後には30分の水中ウォーキングを無理なくできるようになりたい。膝の痛みを軽減させたい。"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="other-notes">その他伝えておきたいこと</label>
+          <textarea class="form-textarea small" id="other-notes" placeholder="例: 水が苦手なのでプール以外のプログラムを希望します"></textarea>
+        </div>
+      </section>
+
+      <!-- Section 6: Agreement -->
+      <section class="form-section">
+        <div class="section-header">
+          <div class="section-number">6</div>
+          <div>
+            <h2 class="section-title">利用規約・同意事項</h2>
+            <p class="section-desc">以下の規約をご確認のうえ、同意をお願いいたします</p>
+          </div>
+        </div>
+
+        <div class="terms-box" id="terms-box">
+          <h3>VitalConnect 利用規約（抜粋）</h3>
+          <p>第1条（目的）<br>本規約は、VitalConnect（以下「本施設」）が提供するウェルネスサービスの利用に関する事項を定めるものです。</p>
+          <p>第2条（入会資格）<br>本施設への入会は、医師の診断により運動が可能と判断された方に限ります。入会時には医師の診断書をご提出いただく場合がございます。</p>
+          <p>第3条（利用料金）<br>入会金および月額・年間利用料は、別途定める料金表に基づきお支払いいただきます。一度お支払いいただいた入会金は、原則として返金いたしません。</p>
+          <p>第4条（個人情報の取扱い）<br>本施設は、会員様の個人情報を「個人情報保護方針」に基づき適切に管理し、サービスの提供、安全管理、緊急時の連絡にのみ使用いたします。</p>
+          <p>第5条（免責事項）<br>本施設内での運動中の事故・怪我について、本施設に故意または重大な過失がある場合を除き、責任を負いかねます。</p>
+        </div>
+
+        <div class="agreement-checks">
+          <label class="agreement-item">
+            <input type="checkbox" id="agree-terms" required>
+            <span>利用規約に同意します <span class="required-mark">*</span></span>
+          </label>
+          <label class="agreement-item">
+            <input type="checkbox" id="agree-privacy" required>
+            <span>個人情報の取扱いに同意します <span class="required-mark">*</span></span>
+          </label>
+          <label class="agreement-item">
+            <input type="checkbox" id="agree-medical">
+            <span>医療情報を施設スタッフ（医師・PT・保健師）と共有することに同意します</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Submit -->
+      <div class="submit-area">
+        <button type="submit" class="submit-btn" id="submit-btn">
+          入会申請を送信する
+        </button>
+        <p class="submit-hint">送信後、施設スタッフがご入力内容を確認いたします。<br>通常2〜3営業日以内にご連絡差し上げます。</p>
+      </div>
+
+    </form>
+  </main>
+
+  <!-- Completion Modal -->
+  <div class="modal-overlay hidden" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-icon">🎉</div>
+      <h2 class="modal-title">入会申請が完了しました</h2>
+      <p class="modal-text">
+        ご入力いただきありがとうございます。<br>
+        施設スタッフがご入力内容を確認のうえ、<br>
+        <strong>2〜3営業日以内</strong>にご登録のお電話番号またはメールアドレスへご連絡いたします。
+      </p>
+      <div class="modal-info">
+        <div class="modal-info-row">
+          <span>受付番号</span>
+          <span class="modal-info-value" id="modal-receipt-no">VC-2028-00142</span>
+        </div>
+        <div class="modal-info-row">
+          <span>申請日</span>
+          <span class="modal-info-value" id="modal-date"></span>
+        </div>
+      </div>
+      <button class="modal-btn" onclick="location.reload()">トップに戻る</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2028 VitalConnect. All rights reserved.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
